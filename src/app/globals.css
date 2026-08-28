@@ -1,27 +1,143 @@
+@import "leaflet/dist/leaflet.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --stone: #f3f7f2;
+  --surface: #fffef9;
+  --ink: #1a2e22;
+  --spruce: #2d6a4f;
+  --lake: #4ea8de;
+  --trail: #d4a373;
+  --gold: #e9b44c;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--stone);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-figtree), system-ui, sans-serif;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1rem;
+}
+
+.granola-map-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.topo-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='none' stroke='%232D6A4F' stroke-opacity='0.07' stroke-width='1' d='M10 60 Q40 40 60 60 T110 60 M5 90 Q35 70 55 90 T105 90 M15 30 Q45 10 65 30 T115 30'/%3E%3C/svg%3E");
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-drift {
+  animation: drift 4s ease-in-out infinite;
+}
+
+@layer components {
+  .g-card {
+    @apply overflow-hidden rounded-2xl border bg-surface transition duration-200;
+    border-color: rgba(45, 106, 79, 0.1);
+    box-shadow: 0 2px 8px rgba(27, 67, 50, 0.06);
+  }
+
+  .g-card:hover {
+    @apply -translate-y-0.5;
+    border-color: rgba(45, 106, 79, 0.25);
+    box-shadow: 0 8px 24px rgba(27, 67, 50, 0.12);
+  }
+
+  .g-btn {
+    @apply rounded-xl font-display text-sm font-semibold tracking-tight transition duration-150;
+  }
+
+  .g-btn:active {
+    @apply scale-[0.98];
+  }
+
+  .g-btn-primary {
+    @apply g-btn text-surface;
+    background: #2d6a4f;
+    box-shadow: 0 3px 0 0 #1b4332;
+  }
+
+  .g-btn-primary:hover {
+    background: #1b4332;
+  }
+
+  .g-btn-ghost {
+    @apply g-btn border-2 bg-surface text-ink;
+    border-color: rgba(45, 106, 79, 0.2);
+  }
+
+  .g-btn-ghost:hover {
+    border-color: rgba(45, 106, 79, 0.4);
+    background: #d8f3dc;
+  }
+
+  .g-input {
+    @apply w-full rounded-xl border-2 bg-surface px-4 py-3 text-sm outline-none transition;
+    border-color: rgba(45, 106, 79, 0.15);
+  }
+
+  .g-input::placeholder {
+    color: #6b8570;
+  }
+
+  .g-input:focus {
+    border-color: #4ea8de;
+    box-shadow: 0 0 0 4px rgba(78, 168, 222, 0.15);
+  }
+
+  .g-pill {
+    @apply shrink-0 rounded-full border-2 bg-surface px-3.5 py-1.5 text-xs font-semibold transition;
+    border-color: rgba(45, 106, 79, 0.15);
+    color: #3d5a45;
+  }
+
+  .g-pill-active {
+    @apply text-surface;
+    border-color: #2d6a4f;
+    background: #2d6a4f;
   }
 }
